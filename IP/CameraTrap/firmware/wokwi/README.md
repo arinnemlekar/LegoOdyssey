@@ -16,7 +16,7 @@ them with 🗑 when you're done.
 
 ## Wiring in the simulator
 
-Same as the real trap (PIR → D4, DHT22 → D1, LED → D6), except the SD card's CS wire goes to
+Same as the real trap (PIR → D4, DHT22 → D0, LED → D6), except the SD card's CS wire goes to
 **D3**. Wokwi's XIAO doesn't have the Sense camera add-on with its built-in SD slot, so the
 simulated card is a separate part.
 

@@ -1,6 +1,7 @@
-# torch is installed separately in the Dockerfile (CPU-only version, much smaller).
+# torch and torchvision are installed separately in the Dockerfile (CPU-only, much smaller).
 flask>=3.0
 gunicorn>=22.0
 firebase-admin>=6.5
 transformers>=4.40,<5
 pillow>=10.0
+ultralytics==8.4.220   # runs MegaDetector

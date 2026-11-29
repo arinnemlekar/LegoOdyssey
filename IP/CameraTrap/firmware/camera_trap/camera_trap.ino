@@ -5,7 +5,7 @@
  *   1. The PIR motion sensor on D4 wakes the ESP32 from deep sleep.
  *   2. Wi-Fi starts connecting in the background.
  *   3. The camera takes BURST_COUNT photos.
- *   4. The DHT22 sensor (on D1) measures temperature and humidity.
+ *   4. The DHT22 sensor (on D0) measures temperature and humidity.
  *   5. The time, temperature and humidity are written inside each photo (EXIF,
  *      see exif.h). Each photo is saved to the microSD card, a line is added to
  *      log.csv on the card, and the photo is uploaded to the cloud along with the
@@ -16,7 +16,7 @@
  *
  * Same pins as the team's PIR_sensor_ESP32_LED sketch (IP folder on GitHub):
  *   PIR OUT -> D4,  LED -> D6 (through 330 ohm),  microSD = onboard slot (CS 21)
- *   DHT22 data -> D1 (new)
+ *   DHT22 data -> D0 (same as the team's PIR_Camera_WiFi_DHT22 sketch)
  *
  * Arduino IDE settings:
  *   Board:  "XIAO_ESP32S3"   (install "esp32 by Espressif" in Boards Manager)
@@ -63,7 +63,7 @@
 // ---------- Pins ----------
 #define PIR_PIN        GPIO_NUM_5    // D4: PIR sensor output (must be an RTC pin to wake from sleep)
 #define LED_PIN        43            // D6: LED that blinks after each saved photo (HIGH = on)
-#define DHT_PIN        2             // D1: DHT22 data
+#define DHT_PIN        1             // D0: DHT22 data
 #ifdef SIMULATOR
   #define SD_CS_PIN    4             // D3: Wokwi's XIAO has no Sense add-on, so its SD card hangs off D3
 #else
@@ -137,12 +137,14 @@ bool startCamera() {
   config.pin_reset = RESET_GPIO_NUM;
   config.xclk_freq_hz = 20000000;
   config.pixel_format = PIXFORMAT_JPEG;
-  config.grab_mode    = CAMERA_GRAB_LATEST;
+  // Same capture style as the team's PIR_sensor_ESP32_LED sketch. (Grabbing
+  // nonstop into 2 buffers at quality 10 gave "cam_hal: FB-OVF" = photo too big.)
+  config.grab_mode    = CAMERA_GRAB_WHEN_EMPTY;
 
   if (psramFound()) {
     config.frame_size   = FRAMESIZE_SVGA;  // 800x600: sharp enough, uploads quickly
-    config.jpeg_quality = 10;              // 0-63, lower = better quality
-    config.fb_count     = 2;
+    config.jpeg_quality = 12;              // 0-63, lower = better quality but bigger
+    config.fb_count     = 1;
     config.fb_location  = CAMERA_FB_IN_PSRAM;
   } else {
     config.frame_size   = FRAMESIZE_VGA;
@@ -164,6 +166,9 @@ bool startCamera() {
     if (fb) esp_camera_fb_return(fb);
     delay(100);
   }
+  sensor_t *sensor = esp_camera_sensor_get();
+  Serial.printf("Camera ready (sensor ID 0x%x, PSRAM %s)\n",
+                sensor ? sensor->id.PID : 0, psramFound() ? "yes" : "NO");
   return true;
 }
 #endif
@@ -205,14 +210,18 @@ void waitForClock(unsigned long timeoutMs) {
 
 // ---------- SD card ----------
 bool startSD() {
-  if (!SD.begin(SD_CS_PIN)) {
-    Serial.println("SD card mount failed");
+  // The microSD slot is wired to SCK 7, MISO 8, MOSI 9 (D8, D9, D10). Name the
+  // pins explicitly, and if the card doesn't answer, try again more slowly.
+  SPI.begin(7, 8, 9, SD_CS_PIN);
+  if (!SD.begin(SD_CS_PIN, SPI, 4000000) && !SD.begin(SD_CS_PIN, SPI, 1000000)) {
+    Serial.println("SD card mount failed (card inserted? formatted FAT32?)");
     return false;
   }
   if (SD.cardType() == CARD_NONE) {
     Serial.println("No SD card inserted");
     return false;
   }
+  Serial.printf("SD card ready (%llu MB)\n", SD.cardSize() / (1024 * 1024));
   return true;
 }
 
@@ -378,25 +387,62 @@ void goToSleep() {
     delay(100);
   }
 
-  // Wake up when the PIR pin goes HIGH (motion!).
+  // Wake up when the PIR pin goes HIGH (motion!). "ext1" is the reliable wake-up
+  // on the ESP32-S3. Keep the RTC power domain on so the pull-down resistor
+  // holds the pin LOW while asleep (otherwise it floats and may never wake).
+  esp_sleep_pd_config(ESP_PD_DOMAIN_RTC_PERIPH, ESP_PD_OPTION_ON);
   rtc_gpio_pullup_dis(PIR_PIN);
   rtc_gpio_pulldown_en(PIR_PIN);
-  esp_sleep_enable_ext0_wakeup(PIR_PIN, 1);
+  esp_sleep_enable_ext1_wakeup(1ULL << PIR_PIN, ESP_EXT1_WAKEUP_ANY_HIGH);
 
   Serial.println("Going to sleep. Zzz...");
   Serial.flush();
+  delay(100);   // let the last messages reach the computer before USB switches off
   esp_deep_sleep_start();
+}
+
+// Did the PIR sensor wake us up (rather than the power switch or reset button)?
+bool wokeByMotion() {
+  esp_sleep_wakeup_cause_t cause = esp_sleep_get_wakeup_cause();
+  return cause == ESP_SLEEP_WAKEUP_EXT1 || cause == ESP_SLEEP_WAKEUP_EXT0;
+}
+
+// At power-on: show the PIR sensor working for a few seconds, so you can check
+// the wiring with the Serial Monitor (wave your hand and watch).
+void testMotionSensor(unsigned long ms) {
+  pinMode(PIR_PIN, INPUT_PULLDOWN);
+  Serial.printf("PIR test: wave your hand in front of the sensor (%lu s)...\n", ms / 1000);
+  int last = -1;
+  unsigned long start = millis();
+  while (millis() - start < ms) {
+    int now = digitalRead(PIR_PIN);
+    if (now != last) {
+      Serial.println(now ? "  PIR: MOTION (D4 = HIGH)" : "  PIR: quiet (D4 = LOW)");
+      digitalWrite(LED_PIN, now);   // LED follows the sensor during the test
+      last = now;
+    }
+    delay(20);
+  }
+  digitalWrite(LED_PIN, LOW);
 }
 
 // ---------- Main ----------
 void setup() {
   Serial.begin(115200);
+  // Powered on with USB plugged in: give the Serial Monitor up to 3 s to connect,
+  // so we don't miss the startup messages. (Skipped on motion wake-ups: no delay.)
+  if (!wokeByMotion()) {
+    unsigned long start = millis();
+    while (!Serial && millis() - start < 3000) delay(10);
+  }
   dht.begin();
   pinMode(LED_PIN, OUTPUT);
   digitalWrite(LED_PIN, LOW);
 
-  bool wokeFromMotion = esp_sleep_get_wakeup_cause() == ESP_SLEEP_WAKEUP_EXT0;
+  bool wokeFromMotion = wokeByMotion();
   Serial.println(wokeFromMotion ? "\nMotion detected!" : "\nPowered on.");
+
+  sdOk = startSD();   // before Wi-Fi starts, while power is steady
 
   // Start Wi-Fi now; it connects in the background while we take photos.
   WiFi.mode(WIFI_STA);
@@ -407,7 +453,6 @@ void setup() {
 #endif
 
   if (!startCamera()) goToSleep();
-  sdOk = startSD();
 
   // On first power-up: set the clock, test the sensor, and arm the trap.
   if (!wokeFromMotion) {
@@ -418,6 +463,7 @@ void setup() {
     Serial.println(clockIsSet() ? "Clock set from internet." : "WARNING: clock not set (no Wi-Fi?)");
     readClimate();
     catchUpUploads();
+    testMotionSensor(PIR_TEST_MS);
     Serial.println("Trap armed. Waiting for motion...");
     goToSleep();
   }

@@ -1,5 +1,8 @@
 """Animal identification for camera-trap photos (cloud version).
 
+Step 2 of 2: detector.py (MegaDetector) first finds WHERE the animal is; this
+file then works out WHICH animal it is, looking at just that part of the photo.
+
 Uses CLIP, an AI model that learned to match pictures with written
 descriptions. We give it the team's animal list (edited on the website's
 Animals page) and it tells us which description fits the photo best.
@@ -70,9 +73,18 @@ def _prepare(list_text):
 
 
 @torch.no_grad()
-def classify(image, animal_list_text):
-    """Classify a PIL image. Returns a dict describing what's in the photo."""
+def classify(image, animal_list_text, animals_only=False):
+    """Classify a PIL image. Returns a dict describing what's in the photo.
+
+    animals_only=True is for a close-up crop that MegaDetector already found an
+    animal in: then we only ask "which animal?", not "is there an animal?".
+    """
     prompts, text_features = _prepare(animal_list_text)
+    if animals_only:
+        keep = [i for i, (label, _) in enumerate(prompts) if label not in NOT_ANIMAL]
+        if keep:
+            prompts = [prompts[i] for i in keep]
+            text_features = text_features[keep]
     pixels = _processor(images=image.convert("RGB"), return_tensors="pt").to(device)
     image_features = _model.get_image_features(**pixels)
     image_features = image_features / image_features.norm(dim=-1, keepdim=True)

@@ -16,7 +16,7 @@
     [ "pir:OUT", "esp:D4", "orange", [] ],
     [ "dht:VCC", "esp:3V3", "red", [] ],
     [ "dht:GND", "esp:GND", "black", [] ],
-    [ "dht:SDA", "esp:D1", "blue", [] ],
+    [ "dht:SDA", "esp:D0", "blue", [] ],
     [ "esp:D6", "r1:2", "green", [] ],
     [ "r1:1", "led:A", "green", [] ],
     [ "led:C", "esp:GND", "black", [] ],

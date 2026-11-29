@@ -1,6 +1,6 @@
 // Photos page: newest photos first, updated live as the traps send them.
 
-import { requireLogin, db, loadTraps, photoUrl, escapeHtml, moonIcon, formatTime, parseAnimalList, moveToTrash }
+import { requireLogin, db, loadTraps, photoUrl, escapeHtml, moonIcon, formatTime, parseAnimalList, moveToTrash, drawBoxes }
   from "./common.js";
 import { collection, query, where, orderBy, limit, onSnapshot, doc, getDoc, updateDoc,
          serverTimestamp, getCountFromServer }
@@ -82,7 +82,9 @@ function makeCard(s) {
     </div>
     <div class="review"></div>`;
 
-  photoUrl(s.thumb).then(url => (el.querySelector("img").src = url)).catch(() => {});
+  const img = el.querySelector("img");
+  img.onload = () => drawBoxes(el.querySelector(".photo"), img, s.detections);
+  photoUrl(s.thumb).then(url => (img.src = url)).catch(() => {});
   el.querySelector(".photo").onclick = async event => {
     event.preventDefault();
     const tab = window.open("", "_blank");

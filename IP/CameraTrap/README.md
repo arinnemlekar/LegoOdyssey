@@ -56,7 +56,7 @@ plus the DHT22.
 | LED (−) | GND |
 | DHT22 + (VCC) | 3V3 |
 | DHT22 − (GND) | GND |
-| DHT22 OUT (data) | **D1** |
+| DHT22 OUT (data) | **D0** |
 
 - The microSD card goes in the slot on the camera add-on board. It uses D8, D9 and D10, so
   don't connect anything else to those pins.
@@ -162,7 +162,7 @@ a few US regions, and this is the closest one to San Diego.
    it asks to enable APIs.
    ```
    cd cloud
-   gcloud run deploy camera-trap --source . --region us-west1 --memory 2Gi --cpu 1 --cpu-boost --min-instances 0 --max-instances 2 --concurrency 1 --timeout 120 --allow-unauthenticated --set-env-vars STORAGE_BUCKET=YOUR-PROJECT-ID.firebasestorage.app
+   gcloud run deploy camera-trap --source . --region us-west1 --memory 4Gi --cpu 2 --cpu-boost --min-instances 0 --max-instances 2 --concurrency 1 --timeout 120 --allow-unauthenticated --set-env-vars STORAGE_BUCKET=YOUR-PROJECT-ID.firebasestorage.app
    ```
    - `--allow-unauthenticated` is needed because traps can't log in like people do. Each trap
      proves who it is with its own secret key instead.
@@ -210,7 +210,7 @@ image. The budget alert from step 2 emails you if anything changes.
 
 | Service | Free each month | This project |
 |---|---|---|
-| Cloud Run (the AI) | 180,000 vCPU-seconds, 360,000 GiB-seconds | ~3 seconds per photo |
+| Cloud Run (the AI) | 180,000 vCPU-seconds, 360,000 GiB-seconds | ~5 seconds per photo on 2 CPUs + 4 GB, so roughly 10,000–15,000 photos a month free (waking up after a quiet spell adds ~40 s) |
 | Firestore | 50,000 reads/day, 20,000 writes/day, 1 GB | small text records |
 | Cloud Storage (us-west1) | 5 GB | ~150 KB per photo, so ~30,000 photos |
 | Firebase Hosting | 10 GB storage, 360 MB/day transfer | the website |
@@ -229,15 +229,22 @@ Go to `https://YOUR-PROJECT-ID.web.app` and log in with your username and passwo
 | **Traps** | Each trap's GPS location, habitat, and date placed. On a phone at the trap, use *Use this device's location*. |
 | **Animals** | The list of animals the AI chooses from. Edit it as you learn what lives near your traps. |
 | **Upload** | When a trap couldn't send its photos, upload them from its SD card. The page reads `log.csv` for each photo's time and weather, and skips photos that are already on the site. |
-| **Trash** | Blank photos and photos with no animal (or a person) land here automatically, along with anything a member moves here with 🗑. **Restore** puts a photo back; **Empty Trash** deletes everything in it for good. |
+| **Trash** | Blank photos, and photos the AI is at least 50% sure show no animal (or a person), land here automatically, along with anything a member moves here with 🗑. **Restore** puts a photo back; **Empty Trash** deletes everything in it for good. |
 | **Guide** | One-page guide for the team (also in `docs/kids_guide.html` for printing) |
 
 The coach's account can also delete traps.
 
 ### How the pieces work
 
-- **Identifying animals:** The AI is called CLIP. It learned to match pictures with written
-  descriptions. It compares each photo with every animal on the **Animals** page, plus some
+- **Finding animals (step 1):** **MegaDetector** (v6, from Microsoft's AI for Good Lab) was
+  trained on millions of camera-trap photos. It finds animals, people and vehicles, even when
+  only part of an animal (a tail, a leg) is in the picture, and draws a **box** around each
+  one. The website shows the boxes: 🐾 green = animal, 🧍 red = person, 🚗 blue = vehicle,
+  with how sure the AI is. It doesn't know species. (`cloud/detector.py`)
+- **Identifying animals (step 2):** The AI is called CLIP. It learned to match pictures with written
+  descriptions. It looks closely at MegaDetector's box (cut out of the photo, so a small
+  animal fills the picture) and compares it with every animal on the **Animals** page. If
+  MegaDetector found no animal, CLIP looks at the whole photo instead, and also compares it with
   descriptions of empty scenes. The starting list covers San Diego chaparral and coastal sage
   scrub wildlife. If the AI keeps mixing two animals up (rabbits are the hardest), add a
   better description after a `|`.
@@ -245,8 +252,10 @@ The coach's account can also delete traps.
   percentage the AI got right and its most common mistakes. That's real data for the judges.
 - **Empty triggers and the Trash:** Wind, sun, and moving branches can also trigger a PIR
   sensor. Photos that are blank (almost all one color, so the AI isn't needed) or that the AI
-  labels "no animal" or "person" go straight to the **Trash**. So does a photo a team member
-  fixes to one of those. Emptying the Trash is done by the cloud service (`/api/empty-trash`).
+  labels "no animal" or "person" with at least 50% confidence (`TRASH_MIN_CONFIDENCE` in
+  `cloud/main.py`) go straight to the **Trash**. Less certain ones stay in the gallery for the
+  team to check. A photo a team member fixes to one of those goes there too.
+  Emptying the Trash is done by the cloud service (`/api/empty-trash`).
   It deletes the photo files, and it remembers each deleted photo, so uploading the same SD
   card again won't bring it back.
 - **Visits vs. photos:** The trap takes 3 photos each time. On the Stats page, photos from the
