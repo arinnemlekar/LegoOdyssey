@@ -250,3 +250,12 @@ export function drawBoxes(holder, img, detections) {
     holder.appendChild(box);
   }
 }
+
+/** "🌡 21.4°C · 💧 45% · 🌔 Waxing Gibbous" for a photo (blank parts left out). */
+export function weatherLine(s) {
+  return [
+    s.temperatureC != null ? `🌡 ${s.temperatureC.toFixed(1)}°C` : "",
+    s.humidity != null ? `💧 ${Math.round(s.humidity)}%` : "",
+    s.moonName ? `${moonIcon(s.moonName)} ${s.moonName}` : "",
+  ].filter(Boolean).join(" · ");
+}
