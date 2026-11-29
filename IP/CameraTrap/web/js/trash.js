@@ -1,7 +1,7 @@
 // Trash page: photos with no animal (or moved here by a team member).
 // Restore puts a photo back on the Photos page. Empty Trash deletes everything here for good.
 
-import { requireLogin, db, loadTraps, photoUrl, escapeHtml, formatTime, API_BASE } from "./common.js";
+import { requireLogin, db, loadTraps, photoUrl, escapeHtml, formatTime, API_BASE, drawBoxes, weatherLine } from "./common.js";
 import { collection, query, where, orderBy, limit, onSnapshot, doc, updateDoc }
   from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
@@ -40,10 +40,13 @@ function makeCard(s) {
     <div class="info">
       <div class="label">${escapeHtml(s.label)}</div>
       <div class="meta">${formatTime(s.capturedAt)} · ${escapeHtml(trapName(s.device))}</div>
+      <div class="meta">${weatherLine(s)}</div>
       <div class="reason">🗑 ${escapeHtml(reasonText(s))}</div>
     </div>
     <div class="review"><button class="secondary" data-act="restore">↩ Restore</button></div>`;
-  photoUrl(s.thumb).then(url => (el.querySelector("img").src = url)).catch(() => {});
+  const img = el.querySelector("img");
+  img.onload = () => drawBoxes(el.querySelector(".photo"), img, s.detections);
+  photoUrl(s.thumb).then(url => (img.src = url)).catch(() => {});
   el.querySelector(".photo").onclick = async event => {
     event.preventDefault();
     const tab = window.open("", "_blank");

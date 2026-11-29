@@ -218,3 +218,44 @@ export function barChart(title, rows, note = "") {
         <span class="n">${n}</span></div>`).join("") : `<p class="muted">No data yet.</p>`}
     ${note ? `<p class="muted note">${escapeHtml(note)}</p>` : ""}</div>`;
 }
+
+// ---------- Boxes around what the AI found ----------
+
+const BOX_MIN_CONFIDENCE = 0.25;   // same as the cloud service's "it's an animal" level
+const BOX_ICONS = { animal: "🐾", person: "🧍", vehicle: "🚗" };
+
+/** Draw MegaDetector's boxes over the photo. Box numbers are 0-1 fractions of the
+ *  photo; the card shows the photo cropped to 4:3 ("cover"), so allow for that. */
+export function drawBoxes(holder, img, detections) {
+  holder.querySelectorAll(".box").forEach(b => b.remove());
+  const boxes = (detections || []).filter(d => d.confidence >= BOX_MIN_CONFIDENCE);
+  if (!boxes.length || !img.naturalWidth) return;
+  const W = holder.clientWidth, H = holder.clientHeight;
+  const scale = Math.max(W / img.naturalWidth, H / img.naturalHeight);
+  const shownW = img.naturalWidth * scale, shownH = img.naturalHeight * scale;
+  const offX = (shownW - W) / 2, offY = (shownH - H) / 2;
+  for (const d of boxes) {
+    const [l, t, r, b] = d.box;
+    const left = (l * shownW - offX) / W, top = (t * shownH - offY) / H;
+    const right = (r * shownW - offX) / W, bottom = (b * shownH - offY) / H;
+    const box = document.createElement("div");
+    box.className = `box ${d.kind}`;
+    Object.assign(box.style, {
+      left: `${Math.max(0, left) * 100}%`, top: `${Math.max(0, top) * 100}%`,
+      width: `${(Math.min(1, right) - Math.max(0, left)) * 100}%`,
+      height: `${(Math.min(1, bottom) - Math.max(0, top)) * 100}%`,
+    });
+    box.innerHTML = `<span>${BOX_ICONS[d.kind] || ""} ${Math.round(d.confidence * 100)}%</span>`;
+    box.title = `The AI is ${Math.round(d.confidence * 100)}% sure this is a ${d.kind}`;
+    holder.appendChild(box);
+  }
+}
+
+/** "🌡 21.4°C · 💧 45% · 🌔 Waxing Gibbous" for a photo (blank parts left out). */
+export function weatherLine(s) {
+  return [
+    s.temperatureC != null ? `🌡 ${s.temperatureC.toFixed(1)}°C` : "",
+    s.humidity != null ? `💧 ${Math.round(s.humidity)}%` : "",
+    s.moonName ? `${moonIcon(s.moonName)} ${s.moonName}` : "",
+  ].filter(Boolean).join(" · ");
+}

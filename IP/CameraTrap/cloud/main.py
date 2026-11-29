@@ -39,6 +39,7 @@ from google.cloud.firestore_v1.base_query import FieldFilter
 from PIL import Image, ImageOps, ImageStat
 
 from classifier import classify
+from detector import crop, detect
 from moon import moon_phase
 
 # ---------- Firebase setup ----------
@@ -166,12 +167,50 @@ def is_blank(image):
     return ImageStat.Stat(image.convert("L")).stddev[0] < BLANK_SPREAD
 
 
+# MegaDetector must be at least this sure before we call something an animal
+# (or a person). Boxes it is less sure about are still saved, but not used.
+ANIMAL_MIN_CONFIDENCE = 0.25
+PERSON_MIN_CONFIDENCE = 0.50
+
+
+def identify(image):
+    """Two steps: MegaDetector finds WHERE the animal is, then CLIP looks at just
+    that box to say WHICH animal. Returns the classifier-style result plus the boxes."""
+    detections = detect(image)
+    animals = [d for d in detections if d["kind"] == "animal" and d["confidence"] >= ANIMAL_MIN_CONFIDENCE]
+    people = [d for d in detections if d["kind"] == "person" and d["confidence"] >= PERSON_MIN_CONFIDENCE]
+    if animals:
+        best = animals[0]   # the most confident animal
+        result = classify(crop(image, best["box"]), animal_list(), animals_only=True)
+        result["is_animal"] = True
+        result["detector_confidence"] = best["confidence"]
+    else:
+        # No animal box: let CLIP look at the whole photo. It sometimes spots animals
+        # MegaDetector misses (tiny and far away, or on a phone screen held up to the
+        # camera), so if CLIP sees an animal, keep the photo for the team to check.
+        result = classify(image, animal_list())
+        result["detector_confidence"] = None
+        if not result["is_animal"] and people:
+            # Neither AI sees an animal, and MegaDetector sees a person: call it a person.
+            result = {"is_animal": False, "label": "person", "confidence": people[0]["confidence"],
+                      "top_guesses": [{"label": "person", "confidence": people[0]["confidence"]}],
+                      "detector_confidence": people[0]["confidence"]}
+    result["detections"] = detections
+    result["animal_count"] = len(animals)
+    return result
+
+
+# The AI must be at least this sure a photo has no animal (or shows a person)
+# before it goes to the Trash. Less sure = stays in the gallery for people to check.
+TRASH_MIN_CONFIDENCE = 0.50
+
+
 def trash_info(result, blank):
     """Photos with no animal go straight to the Trash. People can restore them from the Trash page."""
     if blank:
         return {"trashed": True, "trashReason": "blank photo"}
-    if not result["is_animal"]:
-        return {"trashed": True, "trashReason": f"AI: {result['label']}"}
+    if not result["is_animal"] and result["confidence"] >= TRASH_MIN_CONFIDENCE:
+        return {"trashed": True, "trashReason": f"AI: {result['label']} ({result['confidence']:.0%})"}
     return {"trashed": False, "trashReason": None}
 
 
@@ -229,9 +268,10 @@ def process_photo(device, source, uploaded_by=None):
     blank = is_blank(image)
     if blank:
         result = {"is_animal": False, "label": "no animal", "confidence": 1.0,
-                  "top_guesses": [{"label": "no animal", "confidence": 1.0}]}
+                  "top_guesses": [{"label": "no animal", "confidence": 1.0}],
+                  "detector_confidence": None, "detections": [], "animal_count": 0}
     else:
-        result = classify(image, animal_list())
+        result = identify(image)
     trash = trash_info(result, blank)
 
     # Save the photo and a small thumbnail for the gallery.
@@ -262,6 +302,10 @@ def process_photo(device, source, uploaded_by=None):
             "aiIsAnimal": result["is_animal"],
             "aiConfidence": result["confidence"],
             "aiTopGuesses": result["top_guesses"],
+            # MegaDetector's boxes: [{kind, confidence, box: [left, top, right, bottom] as 0-1 fractions}]
+            "detections": result["detections"],
+            "detectorConfidence": result["detector_confidence"],
+            "animalCount": result["animal_count"],
             # What the website shows (starts as the AI's answer; team members can fix it):
             "label": result["label"],
             "isAnimal": result["is_animal"],

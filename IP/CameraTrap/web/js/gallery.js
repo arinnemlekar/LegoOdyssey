@@ -1,6 +1,6 @@
 // Photos page: newest photos first, updated live as the traps send them.
 
-import { requireLogin, db, loadTraps, photoUrl, escapeHtml, moonIcon, formatTime, parseAnimalList, moveToTrash }
+import { requireLogin, db, loadTraps, photoUrl, escapeHtml, moonIcon, formatTime, parseAnimalList, moveToTrash, drawBoxes, weatherLine }
   from "./common.js";
 import { collection, query, where, orderBy, limit, onSnapshot, doc, getDoc, updateDoc,
          serverTimestamp, getCountFromServer }
@@ -65,11 +65,6 @@ function render(sightings) {
 function makeCard(s) {
   const el = document.createElement("div");
   el.className = "card" + (s.isAnimal ? "" : " empty");
-  const weather = [
-    s.temperatureC != null ? `🌡 ${s.temperatureC.toFixed(1)}°C` : "",
-    s.humidity != null ? `💧 ${Math.round(s.humidity)}%` : "",
-    s.moonName ? `${moonIcon(s.moonName)} ${s.moonName}` : "",
-  ].filter(Boolean).join(" · ");
   const confidence = !s.reviewed && s.isAnimal ? ` (${Math.round(s.aiConfidence * 100)}%)` : "";
 
   el.innerHTML = `
@@ -78,11 +73,13 @@ function makeCard(s) {
       <div class="label">${escapeHtml(s.label)}${confidence}</div>
       <div class="meta">${formatTime(s.capturedAt)}${s.timeSource === "server" ? "*" : ""}${s.timeSource === "file" ? " (file date)" : ""} · ${escapeHtml(trapName(s.device))}</div>
       ${s.source === "sd-card" ? `<div class="meta">📥 from SD card, uploaded by ${escapeHtml(s.uploadedBy)}</div>` : ""}
-      <div class="meta">${weather}</div>
+      <div class="meta">${weatherLine(s)}</div>
     </div>
     <div class="review"></div>`;
 
-  photoUrl(s.thumb).then(url => (el.querySelector("img").src = url)).catch(() => {});
+  const img = el.querySelector("img");
+  img.onload = () => drawBoxes(el.querySelector(".photo"), img, s.detections);
+  photoUrl(s.thumb).then(url => (img.src = url)).catch(() => {});
   el.querySelector(".photo").onclick = async event => {
     event.preventDefault();
     const tab = window.open("", "_blank");

@@ -35,6 +35,9 @@
 // 0 turns catch-up off.
 #define CATCHUP_PER_WAKE   5
 
+// At power-on, show the motion sensor's readings for this long (wiring check).
+#define PIR_TEST_MS        10000
+
 // Max time to wait for the PIR sensor to calm down before sleeping again.
 #define PIR_SETTLE_MAX_MS  30000
 
