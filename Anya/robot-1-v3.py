@@ -292,14 +292,13 @@ def run3() -> None:
     #initrun(10)
     #biocentric arch
     drivebase.straight(462)
-    motorattachmentright.run_angle(speed = 200 ,rotation_angle = -135)
+    motorattachmentright.run_angle(speed = 200 ,rotation_angle = -130)
     drivebase.settings(250)
-    drivebase.straight(-85)
+    drivebase.straight(-95)
     #wait(200)
     drivebase.straight(50)
     motorattachmentright.run_angle(200, 140)
     drivebase.straight(-500)
-
     
     runindex += 1
 
