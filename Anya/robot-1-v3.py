@@ -403,7 +403,25 @@ def run8() -> None:
     
    
     runindex +=1
-
+    initrun(10)
+    #flip_the_rock and tangled and katydid pick
+    drivebase.settings(300, 500, 300, 250)
+    drivebase.straight(510)
+    drivebase.straight(-150)
+    drivebase.turn(55)
+    drivebase.straight(600)
+    turnto(0)
+    drivebase.straight(50)
+    motorattachmentright.run_angle(200, 60)
+    drivebase.straight(-75)
+    motorattachmentright.run_angle(200, -60)
+    drivebase.straight(-50)
+    turnto(-40)
+    motorattachmentright.run_angle(200, 60)
+    drivebase.straight(425)
+    motorattachmentleft.run_angle(200, -35)
+    drivebase.straight(100)
+    motorattachmentleft.run_angle(200, 50)
 
 #
 def run9() -> None:
