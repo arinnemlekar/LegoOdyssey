@@ -345,28 +345,44 @@ def run5() -> None:
 # run 6
 def run6() -> None:
     global runindex
-    
-    #flip_the_rock and reaching roots and katydid check
-    drivebase.settings(300, 500, 300, 250)
-    drivebase.straight(510)
-    drivebase.straight(-200)
-    drivebase.turn(45)
-    drivebase.straight(200)
-    drivebase.turn(-45)
-    drivebase.straight(450)
+
+    #reaching roots and katydid peek
+    drivebase.straight(860)
     motorattachmentright.run_angle(1100, -60)
     drivebase.straight(95)
     motorattachmentright.run_angle(1100, -60)
     motorattachmentright.run_angle(1100, -750)
-    drivebase.settings(600, 500, 300, 250)
-    drivebase.straight(-75)
-    motorattachmentleft.run_angle(150, 290)
-    wait(500)
-    motorattachmentleft.run_angle(160, -300)
-    drivebase.straight(-860)
-   
-
-    runindex += 1
+    drivebase.settings(500, 500, 300, 250)
+    drivebase.straight(-130)
+    turnto(-20)
+    drivebase.settings(90, 90, 300, 250)
+    drivebase.straight(70)
+    wait(1000)
+    drivebase.settings(500, 500, 300, 250)
+    drivebase.straight(-80)
+    turnto(0)
+    drivebase.straight(-800)
+    runindex +=1
+    
+      #flip_the_rock and reaching roots and katydid check
+      #drivebase.settings(300, 500, 300, 250)
+      #drivebase.straight(510)
+      #drivebase.straight(-200)
+      #drivebase.turn(45)
+      #drivebase.straight(200)
+      #drivebase.turn(-45)
+      #drivebase.straight(450)
+      #motorattachmentright.run_angle(1100, -60)
+      #drivebase.straight(95)
+      #motorattachmentright.run_angle(1100, -60)
+      #motorattachmentright.run_angle(1100, -750)
+      #drivebase.settings(600, 500, 300, 250)
+      #drivebase.straight(-75)
+      #motorattachmentleft.run_angle(150, 290)
+      #wait(500)
+      #motorattachmentleft.run_angle(160, -300)
+      #drivebase.straight(-860)
+      #runindex += 1
 
 
 def run7() -> None:
