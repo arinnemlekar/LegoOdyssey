@@ -1,10 +1,13 @@
-/* Lego Odyssey team colors: navy, green, gold */
+/* Lego Odyssey team colors: navy, green, gold. Same fonts on every page. */
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap");
 :root {
+  --display: "Archivo Black", "Arial Black", Impact, sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
   --bg: #f5f3ec; --card: #fff; --ink: #13294b; --muted: #5b6475;
   --navy: #13294b; --green: #2e8b37; --gold: #e8b21c; --red: #b3261e;
 }
 * { box-sizing: border-box; }
-body { font-family: system-ui, sans-serif; margin: 0; background: var(--bg); color: var(--ink); }
+body { font-family: var(--body); margin: 0; background: var(--bg); color: var(--ink); }
 
 nav { background: var(--navy); border-bottom: 4px solid var(--gold); padding: 8px 16px;
       display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; min-height: 64px; }
@@ -16,11 +19,17 @@ nav .brand b { font-size: 1.1em; letter-spacing: .5px; }
 nav .brand small { display: block; color: var(--gold); font-size: 12px; }
 nav .who { margin-left: auto; color: #c9d3e3; font-size: 14px; }
 nav .who .link { color: var(--gold); }
+nav .who a.link { text-decoration: none; font-weight: 700; }
 
 main { padding: 8px 16px 40px; max-width: 1200px; margin: 0 auto; }
 main a { color: var(--green); }
-h1 { margin: 12px 0 6px; font-size: 1.6em; }
-footer { text-align: center; padding: 16px; color: var(--muted); font-size: 13px; }
+h1 { margin: 16px 0 6px; font: 400 1.9em/1.1 var(--display); }
+h2 { font-family: var(--display); font-weight: 400; }
+footer { text-align: center; padding: 20px 16px; background: var(--navy); color: #c9d3e3; font-size: 14px; border-top: 4px solid var(--gold); }
+footer a { color: var(--gold); }
+body { display: flex; flex-direction: column; min-height: 100vh; }
+body > main { flex: 1; width: 100%; }
+@media print { nav, footer { display: none; } }
 .muted { color: var(--muted); }
 .note { font-size: 12px; margin-bottom: 0; }
 .cap { text-transform: capitalize; }

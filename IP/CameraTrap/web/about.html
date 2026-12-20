@@ -6,18 +6,12 @@
 <title>About us · Lego Odyssey Camera Trap</title>
 <meta name="claude:search" content="An About Us page for a youth robotics team's innovation project: a low-cost, Wi-Fi camera trap that photographs wildlife and uses AI to name the animal. It introduces the team and their roles, their research, design iterations, hardware, software, parts cost, and what they learned. Navy, green and gold team colours with prototype photos.">
 <link rel="icon" href="img/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="css/style.css">
 <style>
-:root{color-scheme:light dark;
-  --bg:light-dark(#fbfaf6,#0f1a2e);--card:light-dark(#fff,#17243d);--sand:light-dark(#f1ede2,#142039);
-  --ink:light-dark(#172238,#e8edf6);--muted:light-dark(#56607a,#a9b4c8);--line:light-dark(#d9d4c5,#2b3a58);
-  --navy:#13294b;--green:light-dark(#2e8b37,#5cc066);--gold:#e8b21c;
-  --display:"Archivo Black","Arial Black",Impact,sans-serif;--body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Site colors and fonts come from css/style.css; these two are only used here. */
+:root{--sand:#ece8dc;--line:#d9d4c5}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
+body{font-size:17px;line-height:1.6;overflow-x:clip}
 html{scroll-padding-top:72px}
 img{max-width:100%;display:block}
 a{color:var(--green)}
@@ -30,14 +24,6 @@ section{padding:56px 0}
 section:nth-of-type(even){background:var(--sand)}
 .lede{max-width:68ch;color:var(--muted);font-size:18px;margin-bottom:28px}
 
-/* top bar */
-header.bar{background:var(--navy);border-bottom:4px solid var(--gold)}
-header.bar .wrap{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap}
-header.bar img{width:44px;height:44px;border-radius:50%;background:#fff}
-header.bar b{color:#fff;font-size:18px}
-header.bar small{display:block;color:var(--gold);font-size:13px}
-header.bar a.site{margin-left:auto;color:#e6ecf5}
-
 /* hero */
 .hero{background:var(--navy);color:#fff;padding:48px 0 0}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:end}
@@ -48,11 +34,11 @@ header.bar a.site{margin-left:auto;color:#e6ecf5}
 .facts{display:flex;flex-wrap:wrap;gap:12px 28px;margin:22px 0 40px}
 .facts div{font-size:15px;color:#c9d3e3}
 .facts b{display:block;font-family:var(--display);font-weight:400;font-size:30px;color:var(--gold)}
-nav.toc{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
-nav.toc .wrap{display:flex;gap:6px 22px;overflow-x:auto;padding-top:12px;padding-bottom:12px;white-space:nowrap}
-nav.toc a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
-nav.toc a:hover,nav.toc a:focus-visible{color:var(--green);text-decoration:underline}
-@media(max-width:900px){nav.toc{position:static}.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.toc{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:6px 22px;overflow-x:auto;padding-top:12px;padding-bottom:12px;white-space:nowrap}
+.toc a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.toc a:hover,.toc a:focus-visible{color:var(--green);text-decoration:underline}
+@media(max-width:900px){.toc{position:static}.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 
 /* team */
 .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
@@ -134,20 +120,14 @@ figcaption{font-size:14px;color:var(--muted);margin-top:6px}
 @media(max-width:520px){.gallery figure:first-child{grid-column:auto;grid-row:auto}}
 /* learned + fun */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.card{background:var(--card);border-radius:12px;padding:20px 22px}
-.card p{color:var(--muted);margin:0;font-size:16px}
-footer{background:var(--navy);color:#c9d3e3;text-align:center;padding:28px 16px;font-size:15px;border-top:4px solid var(--gold)}
-footer a{color:var(--gold)}
+.lcard{background:var(--card);border-radius:12px;padding:20px 22px}
+.lcard p{color:var(--muted);margin:0;font-size:16px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </style>
 </head>
 <body>
 
-<header class="bar"><div class="wrap">
-  <img src="img/logo.png" alt="Lego Odyssey logo">
-  <div><b>Lego Odyssey</b><small>FLL Team #75368</small></div>
-  <a class="site" href="https://lego-odyssey-camera-trap.web.app">Camera trap website →</a>
-</div></header>
+<nav id="nav"></nav>
 
 <div class="hero"><div class="wrap">
   <div>
@@ -162,11 +142,11 @@ footer a{color:var(--gold)}
   <div class="pic"><img src="img/about/v4.jpg" alt="The finished camera trap: a black weatherproof box with the ESP32 board and sensors inside, next to a phone showing the team website"></div>
 </div></div>
 
-<nav class="toc" aria-label="Sections"><div class="wrap">
+<div class="toc" role="navigation" aria-label="Sections"><div class="wrap">
   <a href="#team">Our team</a><a href="#why">Why a camera trap</a><a href="#research">Research</a>
   <a href="#iterations">Iterations</a><a href="#hardware">Hardware</a><a href="#software">Software</a>
   <a href="#cost">Cost</a><a href="#learned">What we learned</a><a href="#fun">Fun</a>
-</div></nav>
+</div></div>
 
 <section id="team"><div class="wrap">
   <h2>Seven kids, three jobs</h2>
@@ -320,12 +300,12 @@ esp_deep_sleep_start();</pre>
 <section id="learned"><div class="wrap">
   <h2>What we learned</h2>
   <div class="cards">
-    <div class="card"><h3>How electronics work</h3><p>How an Arduino reads sensors and drives outputs like LEDs, and how to wire a circuit on a breadboard.</p></div>
-    <div class="card"><h3>Science needs good data</h3><p>A photo is more useful with its time, temperature, humidity and moon phase. Then we can look for patterns.</p></div>
-    <div class="card"><h3>Blank photos happen</h3><p>Wind, sunlight and warm air can trigger the sensor too. That's why we added AI to sort out empty photos.</p></div>
-    <div class="card"><h3>Placement matters</h3><p>Where you point the trap matters as much as what's inside it.</p></div>
-    <div class="card"><h3>Experts make it better</h3><p>Talking to a real ranger gave us our study and our next steps: GPS, and traps in several places at once.</p></div>
-    <div class="card"><h3>Build, test, repeat</h3><p>Each version fixed a problem in the one before it. Four versions later, it works.</p></div>
+    <div class="lcard"><h3>How electronics work</h3><p>How an Arduino reads sensors and drives outputs like LEDs, and how to wire a circuit on a breadboard.</p></div>
+    <div class="lcard"><h3>Science needs good data</h3><p>A photo is more useful with its time, temperature, humidity and moon phase. Then we can look for patterns.</p></div>
+    <div class="lcard"><h3>Blank photos happen</h3><p>Wind, sunlight and warm air can trigger the sensor too. That's why we added AI to sort out empty photos.</p></div>
+    <div class="lcard"><h3>Placement matters</h3><p>Where you point the trap matters as much as what's inside it.</p></div>
+    <div class="lcard"><h3>Experts make it better</h3><p>Talking to a real ranger gave us our study and our next steps: GPS, and traps in several places at once.</p></div>
+    <div class="lcard"><h3>Build, test, repeat</h3><p>Each version fixed a problem in the one before it. Four versions later, it works.</p></div>
   </div>
   <div class="photos"><figure class=""><img src="img/about/breadboard.jpg" alt="Our first circuit: a PIR motion sensor on a breadboard" loading="lazy"><figcaption>Our first circuit: a PIR motion sensor on a breadboard</figcaption></figure><figure class=""><img src="img/about/blank-photos.jpg" alt="Blank photos in the Trash, set off by wind and sunlight" loading="lazy"><figcaption>Blank photos in the Trash, set off by wind and sunlight</figcaption></figure></div>
 </div></section>
@@ -340,8 +320,7 @@ esp_deep_sleep_start();</pre>
 </div>
 <div class="wrap"><div class="gallery"><figure class=""><img src="img/about/fun1.jpg" alt="Our team, out together" loading="lazy"><figcaption>Our team, out together</figcaption></figure><figure class=""><img src="img/about/fun2.jpg" alt="Trying out our website" loading="lazy"><figcaption>Trying out our website</figcaption></figure><figure class=""><img src="img/about/fun3.jpg" alt="Huddled around a laptop" loading="lazy"><figcaption>Huddled around a laptop</figcaption></figure><figure class=""><img src="img/about/fun4.jpg" alt="Exploring outdoors" loading="lazy"><figcaption>Exploring outdoors</figcaption></figure><figure class=""><img src="img/about/fun5.jpg" alt="Out on the trail" loading="lazy"><figcaption>Out on the trail</figcaption></figure><figure class=""><img src="img/about/fun6.jpg" alt="At a ranger's talk" loading="lazy"><figcaption>At a ranger's talk</figcaption></figure><figure class=""><img src="img/about/fun7.jpg" alt="Working session with our coach" loading="lazy"><figcaption>Working session with our coach</figcaption></figure></div></div></section>
 
-<footer>Lego Odyssey · FLL Team #75368 · A journey, a world, a better future<br>
-<a href="https://lego-odyssey-camera-trap.web.app">lego-odyssey-camera-trap.web.app</a></footer>
+<footer>Lego Odyssey · FLL Team #75368 · A journey, a world, a better future</footer>
 
 <script>
 {
@@ -355,6 +334,10 @@ esp_deep_sleep_start();</pre>
     `<div class="bar"><span>${n}</span><div class="t"><div class="f" style="width:${(v / max * 100).toFixed(1)}%"></div></div><span class="v">$${v.toFixed(2)}</span></div>`
   ).join("");
 }
+</script>
+<script type="module">
+  import { showPublicHeader } from "/js/common.js";
+  showPublicHeader();
 </script>
 </body>
 </html>

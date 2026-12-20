@@ -1,4 +1,6 @@
-import { auth, USERNAME_DOMAIN } from "./common.js";
+import { auth, USERNAME_DOMAIN, showPublicHeader } from "./common.js";
+
+showPublicHeader();
 import { signInWithEmailAndPassword, onAuthStateChanged }
   from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 

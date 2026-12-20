@@ -60,18 +60,42 @@ export function requireLogin() {
   });
 }
 
-function drawHeader(user, isAdmin) {
-  const pages = [["/", "Photos"], ["/stats", "Stats"], ["/map", "Map"], ["/traps", "Traps"], ["/animals", "Animals"], ["/upload", "Upload"], ["/trash", "Trash"], ["/guide", "Guide"], ["/about", "About us"]];
+// The same header bar is on every page: logo and team name, then the menu.
+const TEAM_PAGES = [["/", "Photos"], ["/stats", "Stats"], ["/map", "Map"], ["/traps", "Traps"], ["/animals", "Animals"], ["/upload", "Upload"], ["/trash", "Trash"], ["/guide", "Guide"], ["/about", "About us"]];
+const PUBLIC_PAGES = [["/about", "About us"]];
+
+function menu(pages) {
   const here = location.pathname.replace(/\.html$/, "").replace(/\/index$/, "/");
-  document.getElementById("nav").innerHTML = `
+  return `
     <a class="brand" href="/">
       <img src="/img/logo.png" alt="Lego Odyssey logo">
       <span><b>Lego Odyssey Camera Trap</b><small>FLL Team #75368</small></span>
     </a>
-    ${pages.map(([href, name]) => `<a href="${href}" class="${here === href ? "on" : ""}">${name}</a>`).join("")}
+    ${pages.map(([href, name]) => `<a href="${href}" class="${here === href ? "on" : ""}">${name}</a>`).join("")}`;
+}
+
+function drawHeader(user, isAdmin) {
+  document.getElementById("nav").innerHTML = menu(TEAM_PAGES) + `
     <span class="who">${escapeHtml(usernameOf(user))}${isAdmin ? " (coach)" : ""}
       <button id="signout" class="link">Log out</button></span>`;
   document.getElementById("signout").onclick = () => signOut(auth).then(() => (location.href = "/login"));
+}
+
+/** Header for pages anyone can open (About us, Log in, Page not found):
+ *  the full team menu if someone is logged in, otherwise About us and Log in. */
+export function showPublicHeader() {
+  // Draw the visitor menu straight away, then switch to the team menu once
+  // Firebase says someone is logged in (that can take a moment).
+  const onLoginPage = location.pathname.startsWith("/login");
+  document.getElementById("nav").innerHTML = menu(PUBLIC_PAGES) +
+    (onLoginPage ? "" : `<span class="who"><a class="link" href="/login">Log in</a></span>`);
+  const stop = onAuthStateChanged(auth, async user => {
+    stop();
+    if (user) {
+      const token = await user.getIdTokenResult();
+      drawHeader(user, token.claims.role === "admin");
+    }
+  });
 }
 
 // ---------- Helpers ----------

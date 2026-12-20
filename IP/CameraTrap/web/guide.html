@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guide · Lego Odyssey Camera Trap</title>
 <link rel="icon" href="/img/logo.png">
-<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="/css/style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
@@ -27,21 +27,19 @@
   }
   * { box-sizing: border-box; }
   body.checking .sheet { visibility: hidden; }
-  .back { max-width: 900px; margin: 0 auto 10px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 15px; }
-  .back a { color: var(--navy); font-weight: 700; }
-  @media print { .back { display: none; } }
+  .back { max-width: 900px; margin: 0 auto 10px; font-size: 15px; color: var(--muted); }
+  .guide { padding: 24px 16px; }
+  @media print { .back { display: none; } .guide { padding: 0; } }
   html { background: #e9e6dc; }
   body {
     margin: 0;
     background: #e9e6dc;
     color: var(--ink);
     font: 15px/1.45 var(--body);
-    padding-block: 24px;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
   }
   .sheet {
     max-width: 900px;
+    width: 100%;
     margin: 0 auto;
     background: var(--paper);
     box-shadow: 0 2px 14px rgba(19, 41, 75, .14);
@@ -196,7 +194,9 @@
 </style>
 </head>
 <body class="checking">
-<div class="back"><a href="/">← Back to the photos</a><span class="muted">Tip: print this page (Ctrl+P). It fits on one sheet.</span></div>
+<nav id="nav"></nav>
+<main class="guide">
+<div class="back">Tip: print this page (Ctrl+P). It fits on one sheet.</div>
 <div class="sheet">
   <header class="mast">
     <img src="/img/logo.png" alt="Lego Odyssey logo">
@@ -307,14 +307,12 @@
   </div>
   <div class="foot">Lego Odyssey · A journey, a world, a better future</div>
 </div>
+</main>
+<footer>Lego Odyssey · FLL Team #75368 · A journey, a world, a better future</footer>
 <script type="module">
   // Only logged-in team members see the guide.
-  import { auth } from "/js/common.js";
-  import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-  onAuthStateChanged(auth, user => {
-    if (!user) location.href = "/login?next=/guide";
-    else document.body.classList.remove("checking");
-  });
+  import { requireLogin } from "/js/common.js";
+  requireLogin().then(() => document.body.classList.remove("checking"));
 </script>
 </body>
 </html>
