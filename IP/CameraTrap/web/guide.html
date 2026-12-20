@@ -27,13 +27,12 @@
   }
   * { box-sizing: border-box; }
   body.checking .sheet { visibility: hidden; }
-  .back { max-width: 900px; margin: 0 auto 10px; font-size: 15px; color: var(--muted); }
   .guide { padding: 24px 16px; }
-  @media print { .back { display: none; } .guide { padding: 0; } }
-  html { background: #e9e6dc; }
+  @media print { .pagehead { display: none; } .guide { padding: 0; } }
+  html { background: var(--bg); }
   body {
     margin: 0;
-    background: #e9e6dc;
+    background: var(--bg);
     color: var(--ink);
     font: 15px/1.45 var(--body);
   }
@@ -195,8 +194,11 @@
 </head>
 <body class="checking">
 <nav id="nav"></nav>
+<header class="pagehead"><div class="wrap">
+<h1>Guide</h1>
+<p>How to use the camera trap website. Tip: print this page (Ctrl+P). It fits on one sheet.</p>
+</div></header>
 <main class="guide">
-<div class="back">Tip: print this page (Ctrl+P). It fits on one sheet.</div>
 <div class="sheet">
   <header class="mast">
     <img src="/img/logo.png" alt="Lego Odyssey logo">
