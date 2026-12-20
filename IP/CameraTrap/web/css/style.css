@@ -17,7 +17,7 @@ nav .brand { display: flex; align-items: center; gap: 10px; color: #fff; margin-
 nav .brand img { width: 44px; height: 44px; border-radius: 50%; background: #fff; }
 nav .brand b { font-size: 1.1em; letter-spacing: .5px; }
 nav .brand small { display: block; color: var(--gold); font-size: 12px; }
-nav .who { margin-left: auto; color: #c9d3e3; font-size: 14px; }
+nav .who { padding-left: 14px; border-left: 1px solid #ffffff40; color: #c9d3e3; font-size: 14px; }
 nav .who .link { color: var(--gold); }
 nav .who a.link { text-decoration: none; font-weight: 700; }
 
