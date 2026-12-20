@@ -11,6 +11,7 @@ const traps = await loadTraps();
 const trapName = id => traps[id]?.name || id;
 const SHOW = 200;
 let count = 0;
+const cards = new Map();   // sighting id -> {signature, element}
 
 const q = query(collection(db, "sightings"), where("trashed", "==", true), orderBy("trashedAt", "desc"), limit(SHOW));
 onSnapshot(q, snap => {
@@ -20,7 +21,18 @@ onSnapshot(q, snap => {
     ? `<b>${count}${count === SHOW ? "+" : ""}</b> photo${count === 1 ? "" : "s"} in the Trash`
     : "The Trash is empty.";
   drawEmptyButton();
-  $("grid").replaceChildren(...docs.map(makeCard));
+  // Keep cards that haven't changed, and only add or remove the rest, so the
+  // page doesn't jump back to the top when a photo is restored.
+  const grid = $("grid");
+  const shown = docs.map(s => {
+    const signature = JSON.stringify(s);
+    let card = cards.get(s.id);
+    if (!card || card.signature !== signature) cards.set(s.id, card = { signature, element: makeCard(s) });
+    return card.element;
+  });
+  const keep = new Set(shown);
+  for (const child of [...grid.children]) if (!keep.has(child)) child.remove();
+  shown.forEach((el, i) => { if (grid.children[i] !== el) grid.insertBefore(el, grid.children[i] || null); });
 }, err => {
   $("count").innerHTML = `<span class="error">Couldn't load the Trash: ${escapeHtml(err.message)}</span>`;
 });
