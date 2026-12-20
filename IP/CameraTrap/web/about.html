@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About us · Lego Odyssey Camera Trap</title>
+<meta name="claude:search" content="An About Us page for a youth robotics team's innovation project: a low-cost, Wi-Fi camera trap that photographs wildlife and uses AI to name the animal. It introduces the team and their roles, their research, design iterations, hardware, software, parts cost, and what they learned. Navy, green and gold team colours with prototype photos.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbfaf6,#0f1a2e);--card:light-dark(#fff,#17243d);--sand:light-dark(#f1ede2,#142039);
+  --ink:light-dark(#172238,#e8edf6);--muted:light-dark(#56607a,#a9b4c8);--line:light-dark(#d9d4c5,#2b3a58);
+  --navy:#13294b;--green:light-dark(#2e8b37,#5cc066);--gold:#e8b21c;
+  --display:"Archivo Black","Arial Black",Impact,sans-serif;--body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
+html{scroll-padding-top:72px}
+img{max-width:100%;display:block}
+a{color:var(--green)}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;margin:0 0 .4em}
+h2{font-size:clamp(28px,4vw,40px)}
+h3{font-size:20px}
+p{margin:0 0 .9em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+section:nth-of-type(even){background:var(--sand)}
+.lede{max-width:68ch;color:var(--muted);font-size:18px;margin-bottom:28px}
+
+/* top bar */
+header.bar{background:var(--navy);border-bottom:4px solid var(--gold)}
+header.bar .wrap{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap}
+header.bar img{width:44px;height:44px;border-radius:50%;background:#fff}
+header.bar b{color:#fff;font-size:18px}
+header.bar small{display:block;color:var(--gold);font-size:13px}
+header.bar a.site{margin-left:auto;color:#e6ecf5}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;padding:48px 0 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:end}
+.hero h1{font-size:clamp(36px,5.4vw,56px);color:#fff}
+.hero p{color:#d6deeb;font-size:19px;max-width:52ch}
+.hero .pic{border-radius:14px 14px 0 0;overflow:hidden;border:6px solid var(--gold);border-bottom:0}
+.hero .pic img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.facts{display:flex;flex-wrap:wrap;gap:12px 28px;margin:22px 0 40px}
+.facts div{font-size:15px;color:#c9d3e3}
+.facts b{display:block;font-family:var(--display);font-weight:400;font-size:30px;color:var(--gold)}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:6px 22px;overflow-x:auto;padding-top:12px;padding-bottom:12px;white-space:nowrap}
+nav.toc a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--green);text-decoration:underline}
+@media(max-width:900px){nav.toc{position:static}.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.role{background:var(--card);border-radius:12px;padding:22px;border-top:8px solid var(--c)}
+.role .who{font-family:var(--display);font-size:24px;line-height:1.15;margin-bottom:4px}
+.role .title{color:var(--c);font-weight:700;margin-bottom:10px}
+.role ul{margin:0;padding-left:1.1em;color:var(--muted)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 24px;margin-top:26px;color:var(--muted);font-size:16px}
+.how b{color:var(--ink)}
+
+/* research */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{position:relative;padding:0 0 22px 56px;border-left:3px solid var(--line);margin-left:18px}
+.steps li:last-child{border-color:transparent}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:-20px;top:-4px;width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;font-family:var(--display);display:grid;place-items:center}
+.steps b{display:block;font-size:18px}
+.steps span{color:var(--muted)}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.ideas span{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:15px}
+.ideas span.pick{background:var(--gold);border-color:var(--gold);color:#13294b;font-weight:700}
+.goal{background:var(--card);border-radius:12px;padding:20px 22px;margin-bottom:14px;border-left:6px solid var(--gold)}
+.goal b{font-size:18px}
+blockquote{margin:0;padding:22px;background:var(--navy);color:#fff;border-radius:12px;font-size:18px}
+blockquote small{display:block;margin-top:8px;color:var(--gold)}
+
+/* iterations */
+.versions{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.ver{background:var(--card);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.ver img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.ver div{padding:16px 18px}
+.ver .tag{display:inline-block;background:var(--navy);color:var(--gold);font-family:var(--display);padding:2px 10px;border-radius:6px;margin-bottom:8px}
+.ver.now .tag{background:var(--gold);color:#13294b}
+.ver p{color:var(--muted);font-size:16px;margin:0}
+.sketch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;align-items:center;margin-bottom:32px}
+.sketch img{border-radius:12px}
+@media(max-width:800px){.sketch{grid-template-columns:minmax(0,1fr)}}
+
+/* hardware */
+.parts{display:grid;gap:10px}
+.part{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;background:var(--card);border-radius:10px;padding:12px 16px}
+.part b{color:var(--green)}
+.part span{color:var(--muted);font-size:16px}
+.diagram{background:#fff;border-radius:12px;padding:10px}
+
+/* software */
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;counter-reset:f;margin:16px 0 30px}
+.flow div{background:var(--card);border-radius:10px;padding:14px 16px;position:relative;font-size:16px}
+.flow div::before{counter-increment:f;content:counter(f);display:block;font-family:var(--display);color:var(--gold);font-size:24px;line-height:1}
+.flow b{display:block}
+.flow span{color:var(--muted)}
+.note{background:var(--card);border-left:6px solid var(--green);border-radius:8px;padding:12px 16px;font-size:16px}
+pre{overflow-x:auto;background:#13294b;color:#e9f1fa;border-radius:10px;padding:16px;font:14px/1.5 Consolas,ui-monospace,monospace}
+pre i{color:#8fd3c3;font-style:normal}
+
+/* cost */
+.cost{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:800px){.cost{grid-template-columns:minmax(0,1fr)}}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;margin:8px 0;font-size:16px}
+.bar .t{background:var(--line);border-radius:4px;height:16px}
+.bar .f{background:var(--green);height:100%;border-radius:4px}
+.bar .v{text-align:right;font-weight:700}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr) 4.2em}.bar .t{grid-column:1/-1;grid-row:2}}
+.total{background:var(--navy);color:#fff;border-radius:12px;padding:26px}
+.total b{display:block;font-family:var(--display);font-weight:400;font-size:56px;color:var(--gold);line-height:1}
+.total p{color:#d6deeb;margin:12px 0 0;font-size:16px}
+
+/* photos */
+figure{margin:0}
+figure img{width:100%;border-radius:12px;object-fit:cover}
+figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}
+.photos img{aspect-ratio:4/3}
+.wide img{aspect-ratio:16/8}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:28px}
+.gallery img{aspect-ratio:1;border-radius:10px;object-fit:cover;width:100%}
+.gallery figure:first-child{grid-column:span 2;grid-row:span 2}
+@media(max-width:520px){.gallery figure:first-child{grid-column:auto;grid-row:auto}}
+/* learned + fun */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border-radius:12px;padding:20px 22px}
+.card p{color:var(--muted);margin:0;font-size:16px}
+footer{background:var(--navy);color:#c9d3e3;text-align:center;padding:28px 16px;font-size:15px;border-top:4px solid var(--gold)}
+footer a{color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<header class="bar"><div class="wrap">
+  <img src="img/logo.png" alt="Lego Odyssey logo">
+  <div><b>Lego Odyssey</b><small>FLL Team #75368</small></div>
+  <a class="site" href="https://lego-odyssey-camera-trap.web.app">Camera trap website →</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>We built a camera trap that tells us which animals visit, and when</h1>
+    <p>We're Lego Odyssey, a FIRST LEGO League team in San Diego. For our Innovation Project, we designed a low-cost camera trap that photographs wildlife in the chaparral, records the weather, and uploads each picture to a website where AI names the animal.</p>
+    <div class="facts">
+      <div><b>7</b>team members</div>
+      <div><b>4</b>versions built</div>
+      <div><b>$65.65</b>in parts</div>
+    </div>
+  </div>
+  <div class="pic"><img src="img/about/v4.jpg" alt="The finished camera trap: a black weatherproof box with the ESP32 board and sensors inside, next to a phone showing the team website"></div>
+</div></div>
+
+<nav class="toc" aria-label="Sections"><div class="wrap">
+  <a href="#team">Our team</a><a href="#why">Why a camera trap</a><a href="#research">Research</a>
+  <a href="#iterations">Iterations</a><a href="#hardware">Hardware</a><a href="#software">Software</a>
+  <a href="#cost">Cost</a><a href="#learned">What we learned</a><a href="#fun">Fun</a>
+</div></nav>
+
+<section id="team"><div class="wrap">
+  <h2>Seven kids, three jobs</h2>
+  <p class="lede">Everyone helped build and test, but each of us owned one part of the project.</p>
+  <div class="team">
+    <div class="role" style="--c:#2e8b37">
+      <div class="who">Arin and Aarna</div><div class="title">Research scientists</div>
+      <ul><li>Studied Ranger Blankenship's Costa Rica camera-trap research</li><li>Set our study goals</li><li>Planned where and how to place the trap</li></ul>
+    </div>
+    <div class="role" style="--c:#c2571a">
+      <div class="who">Mukund, Raahil and Sid</div><div class="title">Technology specialists</div>
+      <ul><li>Wired the ESP32, motion sensor and weather sensor</li><li>Wrote and tested the camera code</li><li>Built the website that sorts the photos</li></ul>
+    </div>
+    <div class="role" style="--c:#b08400">
+      <div class="who">Anya and Andy</div><div class="title">Marketing team</div>
+      <ul><li>Made our slides and posters</li><li>Shared the project with our community</li><li>Planned the citizen-science idea</li></ul>
+    </div>
+  </div>
+  <figure class="wide"><img src="img/about/team.jpg" alt="The Lego Odyssey team" loading="lazy"><figcaption>The Lego Odyssey team</figcaption></figure>
+  <div class="how">
+    <div><b>Google Classroom</b><br>for assignments and sharing resources</div>
+    <div><b>Google Meet</b><br>for online team meetings and talks with our coaches</div>
+    <div><b>In person, twice a week</b><br>for the Innovation Project and Robot Design, and often more</div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap two">
+  <div>
+    <h2>Why a camera trap?</h2>
+    <p>Each of us started by picking one San Diego ecosystem and an idea to help it. The chaparral idea, studying the animals that live there, won the team over.</p>
+    <div class="ideas">
+      <span>Kelp forest: otter scent bags</span><span>Rocky tidepools: robot crab</span>
+      <span>Coastal sage scrub: drones for invasive species</span><span>Salt marsh: water-testing robots</span>
+      <span class="pick">Chaparral: study the animals</span>
+    </div>
+    <p style="margin-top:20px">Then Mission Trails park ranger <b>Steven Blankenship</b> visited us. He told us how he had used camera traps in Costa Rica to study when pumas, jaguars and their prey are active. That's when we knew what to build.</p>
+    <figure class=""><img src="img/about/ranger-visit.jpg" alt="Our team with Ranger Steven Blankenship after his talk" loading="lazy"><figcaption>Our team with Ranger Steven Blankenship after his talk</figcaption></figure>
+  </div>
+  <div>
+    <h3>The problem we found</h3>
+    <div class="goal"><b>Camera traps are expensive</b><br>and you can't change how they work for your own study.</div>
+    <div class="goal"><b>Someone has to hike out for the memory card,</b><br>so photos can be weeks or months old.</div>
+    <div class="goal"><b>Sorting thousands of photos by hand</b><br>is slow, and people make mistakes.</div>
+    <div class="goal"><b>Few people know what lives in the chaparral,</b><br>or how hikers, noise, lights and traffic change it.</div>
+  </div>
+</div></section>
+
+<section id="research"><div class="wrap two">
+  <div>
+    <h2>How we did our research</h2>
+    <ol class="steps">
+      <li><b>Listened to an expert</b><span>Ranger Blankenship explained camera trapping, which lets scientists study shy animals without disturbing them.</span></li>
+      <li><b>Read the published study</b><span>As a student, he helped with a ten-year study led by Dr. Michael Mooring of Point Loma Nazarene University, comparing when predators and their prey are active in Costa Rica.</span></li>
+      <li><b>Wrote our own study goals</b><span>Using that study as our model for bobcats, coyotes and their prey at Mission Trails.</span></li>
+      <li><b>Tested in our backyards</b><span>We learned where to put the trap so it actually catches animals.</span></li>
+      <li><b>Went back for feedback</b><span>We met Ranger Blankenship again, showed him our website, and used his ideas for our next version.</span></li>
+    </ol>
+    <figure class=""><img src="img/about/feedback.jpg" alt="Showing our camera trap to Ranger Blankenship and getting his feedback" loading="lazy"><figcaption>Showing our camera trap to Ranger Blankenship and getting his feedback</figcaption></figure>
+  </div>
+  <div>
+    <h3>What we want to learn</h3>
+    <div class="goal"><b>1.</b> Repeat Ranger Blankenship's Costa Rica study here in the San Diego chaparral.</div>
+    <div class="goal"><b>2.</b> Find out how hikers and other human activity change when animals are active, in a busy park like Mission Trails.</div>
+    <figure class=""><img src="img/about/activity-patterns.jpg" alt="Activity patterns from the Costa Rica study: when pumas, jaguars and their prey are active" loading="lazy"><figcaption>Activity patterns from the Costa Rica study: when pumas, jaguars and their prey are active</figcaption></figure>
+    <h3 style="margin-top:26px">Where to put the trap</h3>
+    <div class="parts">
+      <div class="part"><b>Height</b><span>On a stake or fence post, 6 to 18 inches up, to catch rabbits, squirrels, cats and birds.</span></div>
+      <div class="part"><b>Aim</b><span>Across a trail, not straight down it. The motion sensor notices side-to-side movement best.</span></div>
+      <div class="part"><b>Distance</b><span>3 to 6 feet from where animals walk. The lens is wide, so farther animals look tiny.</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="iterations"><div class="wrap">
+  <h2>Four versions to get it right</h2>
+  <div class="sketch">
+    <img src="img/about/chalkboard.jpg" alt="Whiteboard sketch of the camera trap box design, showing where the camera and sensors go">
+    <div>
+      <h3>It started on a whiteboard</h3>
+      <p>We sketched the box and listed every sensor we might need: a PIR motion sensor, an ultrasonic sensor, a camera, and a temperature and humidity sensor. In the end, the PIR motion sensor alone was enough to wake the camera, so the ultrasonic sensor was left out.</p>
+    </div>
+  </div>
+  <div class="versions">
+    <div class="ver"><img src="img/about/v1.jpg" alt="Version 1: breadboard, LED and ESP32 inside an open black box"><div><span class="tag">v1</span><h3>Save and blink</h3><p>Motion wakes the camera, it saves a photo to the memory card, and an LED lights up so we know it worked.</p></div></div>
+    <div class="ver"><img src="img/about/v2.jpg" alt="Version 2: the board connected to a laptop over USB"><div><span class="tag">v2</span><h3>Read it by USB</h3><p>We plugged the camera into a laptop to read the card without opening the box.</p></div></div>
+    <div class="ver"><img src="img/about/v3.jpg" alt="Version 3: wiring with the weather sensor added"><div><span class="tag">v3</span><h3>Its own Wi-Fi</h3><p>The camera made a Wi-Fi network. We joined it with a laptop and looked at photos in a browser, with no internet needed.</p></div></div>
+    <div class="ver now"><img src="img/about/box.jpg" alt="Version 4: the finished trap in a clear weatherproof box"><div><span class="tag">v4 · now</span><h3>Uploads and AI</h3><p>Photos go to our website over Wi-Fi. AI finds and names the animal, and we can see the weather and moon phase for every photo.</p></div></div>
+  </div>
+<div class="photos"><figure class=""><img src="img/about/build2.jpg" alt="Testing the box and wiring together" loading="lazy"><figcaption>Testing the box and wiring together</figcaption></figure><figure class=""><img src="img/about/build1.jpg" alt="Checking the camera trap with our coach" loading="lazy"><figcaption>Checking the camera trap with our coach</figcaption></figure><figure class=""><img src="img/about/build3.jpg" alt="Programming the ESP32 on our laptops" loading="lazy"><figcaption>Programming the ESP32 on our laptops</figcaption></figure></div>
+</div></section>
+
+<section id="hardware"><div class="wrap two">
+  <div>
+    <h2>Hardware: what's inside the box</h2>
+    <div class="parts">
+      <div class="part"><b>XIAO ESP32S3 Sense</b><span>The tiny "brain". It has a camera, a microSD slot and Wi-Fi built in.</span></div>
+      <div class="part"><b>PIR sensor (pin D4)</b><span>Feels the body heat of a moving animal and wakes the ESP32.</span></div>
+      <div class="part"><b>DHT22 (pin D0)</b><span>Measures temperature and humidity for every visit.</span></div>
+      <div class="part"><b>LED (pin D6)</b><span>Blinks after each photo is saved, so we can test the trap.</span></div>
+      <div class="part"><b>microSD card</b><span>Keeps a copy of every photo, even with no Wi-Fi.</span></div>
+      <div class="part"><b>Battery</b><span>A rechargeable battery, so the trap can live outdoors.</span></div>
+      <div class="part"><b>Weatherproof box</b><span>A clear lid lets the camera and the sensor see out.</span></div>
+    </div>
+  </div>
+  <div>
+    <div class="diagram"><img src="img/about/circuit.jpg" alt="Wiring diagram: PIR to D4, DHT22 to D0, LED through a 330 ohm resistor to D6, battery on the BAT pads"></div>
+    <p class="note" style="margin-top:14px">Every part shares one ground wire. Without a shared ground, the signals between parts don't work.</p>
+  </div>
+</div></section>
+
+<section id="software"><div class="wrap">
+  <h2>Software: from a footstep to our website</h2>
+  <p class="lede">Our camera program is written in C++ with the Arduino tools. Our website runs in Google's cloud and uses two AI models to find and name the animal.</p>
+  <h3>On the camera trap (ESP32)</h3>
+  <div class="flow">
+    <div><b>Deep sleep</b><span>Uses almost no battery while it waits.</span></div>
+    <div><b>Motion wakes it</b><span>The PIR on D4 turns the ESP32 on.</span></div>
+    <div><b>3 quick photos</b><span>About one second apart, so fast animals don't get away.</span></div>
+    <div><b>Stamp and save</b><span>Adds the time, °C and humidity, and saves to the microSD card.</span></div>
+    <div><b>Upload</b><span>If there's Wi-Fi, it sends every photo not sent yet.</span></div>
+    <div><b>Back to sleep</b><span>Once the motion stops, it re-arms.</span></div>
+  </div>
+<pre><i>// Sleep until the PIR sees motion</i>
+esp_sleep_enable_ext1_wakeup(1ULL &lt;&lt; PIR_PIN, ESP_EXT1_WAKEUP_ANY_HIGH);
+esp_deep_sleep_start();</pre>
+  <h3 style="margin-top:30px">In the cloud</h3>
+  <div class="flow">
+    <div><b>Check the key</b><span>Only our traps can upload, because each one has a secret key.</span></div>
+    <div><b>MegaDetector</b><span>Draws a box around the animal, even if it's only a tail.</span></div>
+    <div><b>CLIP</b><span>Picks the species from our list of chaparral animals.</span></div>
+    <div><b>Sort</b><span>Animals go to the Photos page. Empty shots go to the Trash, so a person can double-check.</span></div>
+    <div><b>Explore</b><span>Filter by animal or trap, and see the weather and moon phase.</span></div>
+  </div>
+  <div class="photos"><figure class=""><img src="img/about/website.jpg" alt="Our website: the AI drew a box around the animal and named it" loading="lazy"><figcaption>Our website: the AI drew a box around the animal and named it</figcaption></figure><figure class=""><img src="img/about/ranger-talk.jpg" alt="Ranger Blankenship explaining how scientists identify animals in camera-trap photos" loading="lazy"><figcaption>Ranger Blankenship explaining how scientists identify animals in camera-trap photos</figcaption></figure></div>
+  <p class="note" style="margin-top:20px">If there's no Wi-Fi, nothing is lost. Photos wait on the memory card and upload the next time the trap wakes up near Wi-Fi.</p>
+</div></section>
+
+<section id="cost"><div class="wrap cost">
+  <div>
+    <h2>What it cost to make</h2>
+    <div id="bars"></div>
+    <p class="note" style="margin-top:18px">We'd like to add GPS next, for about $3.50 to $5 more, so every photo also records where the trap was.</p>
+  </div>
+  <div class="total">
+    Total parts cost
+    <b>$65.65</b>
+    <p>Store-bought camera traps with built-in AI cost far more. Ours is cheap enough that families could put one in their backyard. The website is free to run, because our server sleeps when nobody is using it.</p>
+  </div>
+</div></section>
+
+<section id="learned"><div class="wrap">
+  <h2>What we learned</h2>
+  <div class="cards">
+    <div class="card"><h3>How electronics work</h3><p>How an Arduino reads sensors and drives outputs like LEDs, and how to wire a circuit on a breadboard.</p></div>
+    <div class="card"><h3>Science needs good data</h3><p>A photo is more useful with its time, temperature, humidity and moon phase. Then we can look for patterns.</p></div>
+    <div class="card"><h3>Blank photos happen</h3><p>Wind, sunlight and warm air can trigger the sensor too. That's why we added AI to sort out empty photos.</p></div>
+    <div class="card"><h3>Placement matters</h3><p>Where you point the trap matters as much as what's inside it.</p></div>
+    <div class="card"><h3>Experts make it better</h3><p>Talking to a real ranger gave us our study and our next steps: GPS, and traps in several places at once.</p></div>
+    <div class="card"><h3>Build, test, repeat</h3><p>Each version fixed a problem in the one before it. Four versions later, it works.</p></div>
+  </div>
+  <div class="photos"><figure class=""><img src="img/about/breadboard.jpg" alt="Our first circuit: a PIR motion sensor on a breadboard" loading="lazy"><figcaption>Our first circuit: a PIR motion sensor on a breadboard</figcaption></figure><figure class=""><img src="img/about/blank-photos.jpg" alt="Blank photos in the Trash, set off by wind and sunlight" loading="lazy"><figcaption>Blank photos in the Trash, set off by wind and sunlight</figcaption></figure></div>
+</div></section>
+
+<section id="fun"><div class="wrap two">
+  <div>
+    <h2>How we had fun</h2>
+    <p>We met a real park ranger, twice. We built and tested circuits together around one table, learned Arduino by making sensors light up LEDs, and got to find out what had walked past our traps.</p>
+    <p>We hope other families will join our citizen-science project, set up a trap in their own backyard, and help us find out which animals live in our neighborhoods.</p>
+  </div>
+  <blockquote>"We built a camera trap using an ESP32, a microcontroller with a tiny camera and Wi-Fi. When an animal walks by, our motion sensor wakes the camera, and it takes a picture and saves it to a memory card."<small>Lego Odyssey, Team #75368</small></blockquote>
+</div>
+<div class="wrap"><div class="gallery"><figure class=""><img src="img/about/fun1.jpg" alt="Our team, out together" loading="lazy"><figcaption>Our team, out together</figcaption></figure><figure class=""><img src="img/about/fun2.jpg" alt="Trying out our website" loading="lazy"><figcaption>Trying out our website</figcaption></figure><figure class=""><img src="img/about/fun3.jpg" alt="Huddled around a laptop" loading="lazy"><figcaption>Huddled around a laptop</figcaption></figure><figure class=""><img src="img/about/fun4.jpg" alt="Exploring outdoors" loading="lazy"><figcaption>Exploring outdoors</figcaption></figure><figure class=""><img src="img/about/fun5.jpg" alt="Out on the trail" loading="lazy"><figcaption>Out on the trail</figcaption></figure><figure class=""><img src="img/about/fun6.jpg" alt="At a ranger's talk" loading="lazy"><figcaption>At a ranger's talk</figcaption></figure><figure class=""><img src="img/about/fun7.jpg" alt="Working session with our coach" loading="lazy"><figcaption>Working session with our coach</figcaption></figure></div></div></section>
+
+<footer>Lego Odyssey · FLL Team #75368 · A journey, a world, a better future<br>
+<a href="https://lego-odyssey-camera-trap.web.app">lego-odyssey-camera-trap.web.app</a></footer>
+
+<script>
+{
+  const parts = [
+    ["Batteries", 15.50], ["Arduino R3, breadboard and cables", 15.98], ["Weatherproof box", 12.29],
+    ["ESP32 microcontroller", 10.00], ["microSD card", 8.90], ["DHT22 temperature and humidity", 1.98],
+    ["PIR motion sensor", 1.00]
+  ];
+  const max = Math.max(...parts.map(p => p[1]));
+  document.getElementById("bars").innerHTML = parts.map(([n, v]) =>
+    `<div class="bar"><span>${n}</span><div class="t"><div class="f" style="width:${(v / max * 100).toFixed(1)}%"></div></div><span class="v">$${v.toFixed(2)}</span></div>`
+  ).join("");
+}
+</script>
+</body>
+</html>

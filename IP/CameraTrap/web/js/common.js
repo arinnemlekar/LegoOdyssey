@@ -61,7 +61,7 @@ export function requireLogin() {
 }
 
 function drawHeader(user, isAdmin) {
-  const pages = [["/", "Photos"], ["/stats", "Stats"], ["/map", "Map"], ["/traps", "Traps"], ["/animals", "Animals"], ["/upload", "Upload"], ["/trash", "Trash"], ["/guide", "Guide"]];
+  const pages = [["/", "Photos"], ["/stats", "Stats"], ["/map", "Map"], ["/traps", "Traps"], ["/animals", "Animals"], ["/upload", "Upload"], ["/trash", "Trash"], ["/guide", "Guide"], ["/about", "About us"]];
   const here = location.pathname.replace(/\.html$/, "").replace(/\/index$/, "/");
   document.getElementById("nav").innerHTML = `
     <a class="brand" href="/">
