@@ -1,10 +1,13 @@
-/* Lego Odyssey team colors: navy, green, gold */
+/* Lego Odyssey team colors: navy, green, gold. Same fonts on every page. */
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap");
 :root {
+  --display: "Archivo Black", "Arial Black", Impact, sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
   --bg: #f5f3ec; --card: #fff; --ink: #13294b; --muted: #5b6475;
   --navy: #13294b; --green: #2e8b37; --gold: #e8b21c; --red: #b3261e;
 }
 * { box-sizing: border-box; }
-body { font-family: system-ui, sans-serif; margin: 0; background: var(--bg); color: var(--ink); }
+body { font-family: var(--body); margin: 0; background: var(--bg); color: var(--ink); }
 
 nav { background: var(--navy); border-bottom: 4px solid var(--gold); padding: 8px 16px;
       display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; min-height: 64px; }
@@ -14,33 +17,49 @@ nav .brand { display: flex; align-items: center; gap: 10px; color: #fff; margin-
 nav .brand img { width: 44px; height: 44px; border-radius: 50%; background: #fff; }
 nav .brand b { font-size: 1.1em; letter-spacing: .5px; }
 nav .brand small { display: block; color: var(--gold); font-size: 12px; }
-nav .who { margin-left: auto; color: #c9d3e3; font-size: 14px; }
+nav .who { padding-left: 14px; border-left: 1px solid #ffffff40; color: #c9d3e3; font-size: 14px; }
 nav .who .link { color: var(--gold); }
+nav .who a.link { text-decoration: none; font-weight: 700; }
 
-main { padding: 8px 16px 40px; max-width: 1200px; margin: 0 auto; }
+main { padding: 24px 20px 48px; max-width: 1240px; margin: 0 auto; }
+
+/* Title band at the top of each page, like the About us page */
+.pagehead { background: var(--navy); color: #fff; padding: 28px 0 30px; }
+.pagehead .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+.pagehead h1 { color: #fff; margin: 0 0 8px; font-size: clamp(30px, 4.4vw, 44px); line-height: 1.05; }
+.pagehead p, .pagehead div { color: #d6deeb; max-width: 75ch; margin: 0; font-size: 17px; line-height: 1.55; }
+.pagehead a, .pagehead button.link { color: var(--gold); }
 main a { color: var(--green); }
-h1 { margin: 12px 0 6px; font-size: 1.6em; }
-footer { text-align: center; padding: 16px; color: var(--muted); font-size: 13px; }
+h1 { margin: 16px 0 6px; font: 400 1.9em/1.1 var(--display); }
+h2, h3 { font-family: var(--display); font-weight: 400; }
+body { font-size: 16px; line-height: 1.5; }
+footer { text-align: center; padding: 20px 16px; background: var(--navy); color: #c9d3e3; font-size: 14px; border-top: 4px solid var(--gold); }
+footer a { color: var(--gold); }
+body { display: flex; flex-direction: column; min-height: 100vh; }
+body > main { flex: 1; width: 100%; }
+@media print { nav, footer { display: none; } }
 .muted { color: var(--muted); }
 .note { font-size: 12px; margin-bottom: 0; }
 .cap { text-transform: capitalize; }
-.panel { background: var(--card); border-radius: 8px; padding: 12px 14px; box-shadow: 0 1px 3px #0002; margin-bottom: 16px; }
+.panel { background: var(--card); border-radius: 12px; padding: 18px 20px; box-shadow: 0 1px 2px #13294b14; margin-bottom: 18px; }
 .error { background: #fde2e1; color: #8a1c17; padding: 8px 12px; border-radius: 6px; }
 .ok { background: #e2f4e4; color: #1d5c25; padding: 8px 12px; border-radius: 6px; }
 table { border-collapse: collapse; }
 th, td { text-align: left; padding: 4px 12px 4px 0; vertical-align: top; }
 .table-wrap { overflow-x: auto; }
-input, select, textarea, button { font: inherit; padding: 5px 8px; }
-button { background: var(--green); color: #fff; border: 0; border-radius: 5px; padding: 6px 14px; cursor: pointer; }
+input, select, textarea, button { font: inherit; padding: 6px 10px; }
+input, select, textarea { border: 1px solid #c9c3b2; border-radius: 8px; background: #fff; color: var(--ink); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+button { background: var(--green); color: #fff; border: 0; border-radius: 8px; padding: 7px 16px; cursor: pointer; font-weight: 700; }
 button.secondary { background: #e7ebf1; color: var(--ink); }
 button.danger { background: var(--red); }
 button.link { background: none; padding: 0 4px; text-decoration: underline; color: var(--green); }
 button:disabled { opacity: .5; cursor: default; }
 
 /* Gallery */
-.filters { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 8px 0 16px; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 0 0 20px; background: var(--card); border-radius: 12px; padding: 12px 16px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
-.card { background: var(--card); border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px #0002; display: flex; flex-direction: column; }
+.card { background: var(--card); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px #0002; display: flex; flex-direction: column; }
 .card img { width: 100%; display: block; aspect-ratio: 4 / 3; object-fit: cover; background: #dde2e8; }
 /* Boxes the AI (MegaDetector) drew around animals, people and vehicles */
 .card .photo { position: relative; display: block; overflow: hidden; }

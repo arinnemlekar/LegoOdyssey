@@ -36,6 +36,9 @@ function listen() {
   const q = query(collection(db, "sightings"), ...filters, orderBy("capturedAt", "desc"), limit(howMany));
 
   stopListening = onSnapshot(q, snap => {
+    // Right after a change, Firebase can briefly report an empty list from its
+    // local copy before the server answers. Don't blank the page for that.
+    if (snap.empty && snap.metadata.fromCache && cards.size) return;
     render(snap.docs.map(d => ({ id: d.id, ...d.data() })));
     $("more").hidden = snap.size < howMany;
     refreshSummarySoon();
@@ -58,8 +61,18 @@ function render(sightings) {
     }
     shown.push(card.element);
   }
-  grid.replaceChildren(...shown);
-  if (!shown.length) grid.innerHTML = `<p>No photos here yet. Wave your hand in front of a trap!</p>`;
+  if (!shown.length) {
+    grid.innerHTML = `<p>No photos here yet. Wave your hand in front of a trap!</p>`;
+    return;
+  }
+  // Change only what changed (take out removed photos, add new ones) instead of
+  // rebuilding the whole grid. Rebuilding made the page jump back to the first
+  // photo whenever one was moved to the Trash.
+  const keep = new Set(shown);
+  for (const child of [...grid.children]) if (!keep.has(child)) child.remove();
+  shown.forEach((el, i) => {
+    if (grid.children[i] !== el) grid.insertBefore(el, grid.children[i] || null);
+  });
 }
 
 function makeCard(s) {
